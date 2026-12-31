@@ -2,8 +2,8 @@
 """Basic reliability engineering calculations for educational reference.
 
 Assumptions:
-- Constant failure-rate (exponential) model applies only when hazard rate is constant.
-- All time inputs must use consistent units (for example, flight hours).
+- The exponential model assumes a constant failure rate.
+- All time inputs must use consistent units, such as flight hours.
 - No regulatory airworthiness or maintenance approval is implied.
 """
 
@@ -16,6 +16,7 @@ def mtbf_hours(operating_hours: float, failures: int) -> float:
     """Compute Mean Time Between Failures (MTBF)."""
     if operating_hours <= 0:
         raise ValueError("operating_hours must be greater than 0")
+
     if failures <= 0:
         raise ValueError("failures must be greater than 0")
 
@@ -26,6 +27,7 @@ def failure_rate_per_hour(operating_hours: float, failures: int) -> float:
     """Compute failure rate in failures per operating hour."""
     if operating_hours <= 0:
         raise ValueError("operating_hours must be greater than 0")
+
     if failures < 0:
         raise ValueError("failures must be non-negative")
 
@@ -36,20 +38,22 @@ def exponential_reliability(time_hours: float, failure_rate: float) -> float:
     """Compute R(t) = exp(-lambda * t) for a constant failure rate."""
     if time_hours < 0:
         raise ValueError("time_hours must be non-negative")
+
     if failure_rate < 0:
         raise ValueError("failure_rate must be non-negative")
 
     return math.exp(-failure_rate * time_hours)
 
 
-def inherent_availability(mtbm_hours: float, mttr_hours: float) -> float:
-    """Compute inherent availability: Ai = MTBM / (MTBM + MTTR)."""
-    if mtbm_hours <= 0:
-        raise ValueError("mtbm_hours must be greater than 0")
+def inherent_availability(mtbf_hours: float, mttr_hours: float) -> float:
+    """Compute inherent availability: Ai = MTBF / (MTBF + MTTR)."""
+    if mtbf_hours <= 0:
+        raise ValueError("mtbf_hours must be greater than 0")
+
     if mttr_hours < 0:
         raise ValueError("mttr_hours must be non-negative")
 
-    return mtbm_hours / (mtbm_hours + mttr_hours)
+    return mtbf_hours / (mtbf_hours + mttr_hours)
 
 
 def weibull_reliability(
@@ -60,8 +64,10 @@ def weibull_reliability(
     """Compute two-parameter Weibull reliability."""
     if time_hours < 0:
         raise ValueError("time_hours must be non-negative")
+
     if scale_eta <= 0:
         raise ValueError("scale_eta must be greater than 0")
+
     if shape_beta <= 0:
         raise ValueError("shape_beta must be greater than 0")
 
