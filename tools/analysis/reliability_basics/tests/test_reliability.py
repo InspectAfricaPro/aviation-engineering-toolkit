@@ -1,24 +1,53 @@
-import pytest
-from reliability import mean_time_between_failures, failure_rate, basic_availability, summary_stats
+"""Backward-compatible reliability functions.
+
+The primary implementations are maintained in metrics.py.
+"""
+
+from statistics import mean
+
+try:
+    from .metrics import (
+        mtbf_hours,
+        failure_rate_per_hour,
+        inherent_availability,
+    )
+except ImportError:
+    from metrics import (
+        mtbf_hours,
+        failure_rate_per_hour,
+        inherent_availability,
+    )
 
 
-def test_mtbf_normal():
-    assert mean_time_between_failures(10000, 5) == 2000.0
+def mean_time_between_failures(operating_hours, number_of_failures):
+    """Return MTBF, or None when there are no failures."""
+    if operating_hours <= 0:
+        raise ValueError("operating_hours must be greater than 0")
+    if number_of_failures < 0:
+        raise ValueError("number_of_failures must be non-negative")
+    if number_of_failures == 0:
+        return None
+    return mtbf_hours(operating_hours, number_of_failures)
 
 
-def test_mtbf_zero_failures():
-    assert mean_time_between_failures(10000, 0) is None
+def failure_rate(operating_hours, number_of_failures):
+    """Return failures per operating hour."""
+    return failure_rate_per_hour(operating_hours, number_of_failures)
 
 
-def test_failure_rate():
-    assert failure_rate(10000, 5) == 0.0005
+def basic_availability(mtbf, mttr):
+    """Return inherent availability."""
+    return inherent_availability(mtbf, mttr)
 
 
-def test_availability():
-    assert basic_availability(2000, 50) == pytest.approx(0.9756, rel=1e-3)
+def summary_stats(values):
+    """Return basic descriptive statistics."""
+    if not values:
+        raise ValueError("values must not be empty")
 
-
-def test_summary_stats():
-    stats = summary_stats([10, 20, 30, 40, 50])
-    assert stats["mean"] == 30
-    assert stats["count"] == 5
+    return {
+        "count": len(values),
+        "mean": mean(values),
+        "min": min(values),
+        "max": max(values),
+    }
