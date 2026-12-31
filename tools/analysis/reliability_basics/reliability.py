@@ -1,13 +1,46 @@
-from pathlib import Path
-import sys
+"""Backward-compatible reliability functions.
 
-PACKAGE_DIR = Path(__file__).resolve().parents[1]
-if str(PACKAGE_DIR) not in sys.path:
-    sys.path.insert(0, str(PACKAGE_DIR))
+The primary implementations are maintained in metrics.py.
+"""
 
-from reliability import (
-    basic_availability,
-    failure_rate,
-    mean_time_between_failures,
-    summary_stats,
+from statistics import mean
+
+from .metrics import (
+    mtbf_hours,
+    failure_rate_per_hour,
+    inherent_availability,
 )
+
+
+def mean_time_between_failures(operating_hours, number_of_failures):
+    """Return MTBF, or None when there are no failures."""
+    if operating_hours <= 0:
+        raise ValueError("operating_hours must be greater than 0")
+    if number_of_failures < 0:
+        raise ValueError("number_of_failures must be non-negative")
+    if number_of_failures == 0:
+        return None
+    return mtbf_hours(operating_hours, number_of_failures)
+
+
+def failure_rate(operating_hours, number_of_failures):
+    """Return failures per operating hour."""
+    return failure_rate_per_hour(operating_hours, number_of_failures)
+
+
+def basic_availability(mtbf, mttr):
+    """Return inherent availability."""
+    return inherent_availability(mtbf, mttr)
+
+
+def summary_stats(values):
+    """Return basic descriptive statistics."""
+    if not values:
+        raise ValueError("values must not be empty")
+
+    return {
+        "count": len(values),
+        "mean": mean(values),
+        "min": min(values),
+        "max": max(values),
+    }
