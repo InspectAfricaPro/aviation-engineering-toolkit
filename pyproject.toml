@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aviation-engineering-toolkit"
+version = "0.1.0"
+description = "Reference engineering calculations and tools for aviation research"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Inspect Africa Pro" },
+]
+keywords = ["aviation", "aerospace", "engineering", "reliability"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.6.1,<2",
+    "mkdocs-material>=9.8.3,<10",
+    "pip-audit>=2.10.1,<3",
+    "hypothesis>=6.179.0,<7",
+    "pytest>=9.2.0,<10",
+    "pytest-cov>=6.3.0,<7",
+    "ruff>=0.17.8,<1",
+    "twine>=6.2.0,<7",
+]
+
+[tool.setuptools.packages.find]
+include = ["aviation_engineering_toolkit*", "tools*"]
+
+[tool.setuptools.package-data]
+"aviation_engineering_toolkit" = ["py.typed"]
+"aviation_engineering_toolkit.analysis" = ["py.typed"]
+"tools" = ["py.typed"]
+"tools.analysis" = ["py.typed"]
+"tools.analysis.aerospace" = ["py.typed"]
+"tools.analysis.maintenance" = ["py.typed"]
+"tools.analysis.reliability_basics" = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests", "tools/analysis/reliability_basics/tests"]
+
+[tool.coverage.run]
+source = ["aviation_engineering_toolkit", "tools"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+[tool.ruff.lint.per-file-ignores]
+"aviation_engineering_toolkit/analysis/aerospace/__init__.py" = ["F401"]
+"aviation_engineering_toolkit/analysis/maintenance/__init__.py" = ["F401"]
+"aviation_engineering_toolkit/analysis/reliability_basics/__init__.py" = ["F401"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

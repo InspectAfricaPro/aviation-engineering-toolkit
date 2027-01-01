@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution guide
+    url: https://github.com/salehmahamathissene/aviation-engineering-toolkit/blob/main/CONTRIBUTING.md
+    about: Read the setup, scope, testing, and pull request requirements.
+  - name: Security policy
+    url: https://github.com/salehmahamathissene/aviation-engineering-toolkit/blob/main/SECURITY.md
+    about: Report vulnerabilities privately.
