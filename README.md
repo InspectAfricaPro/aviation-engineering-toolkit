@@ -55,7 +55,7 @@ model of aircraft-system reliability.
 ## Installation
 
 The package supports Python 3.11 through 3.14. CI tests each supported minor
-version on pushes and pull requests targeting `main`.
+version on pull requests targeting `main` and on manual runs.
 
 ```bash
 git clone https://github.com/InspectAfricaPro/aviation-engineering-toolkit.git
@@ -175,6 +175,10 @@ system.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, test
 requirements, engineering-change expectations, and pull request guidance.
+
+Open issues are the preferred place to propose work or identify a contributor
+task. Good first issues are intended for small, well-scoped changes with clear
+acceptance criteria.
 
 Contributions must not include confidential aircraft records, customer data,
 personal data, credentials, or proprietary technical documentation.

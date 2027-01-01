@@ -94,6 +94,24 @@ Use a focused pull request that explains:
 Keep public function names stable unless a compatibility break is necessary
 and explicitly discussed.
 
+## Choosing Work
+
+- Start with an open issue labeled `good first issue` or `help wanted`.
+- Comment before beginning substantial work so maintainer feedback can confirm
+  scope and avoid duplicate effort.
+- Keep changes small enough to review independently.
+- Add tests and documentation for behavior changes.
+- Do not submit confidential aircraft records, customer data, credentials, or
+  proprietary OEM documentation.
+
+## Contributor Expectations
+
+- Follow the repository's existing Python and documentation style.
+- Run pytest, Ruff, compilation checks, and the reliability example locally.
+- Keep pull requests focused on one technical objective.
+- Respond to review feedback and update tests or documentation as requested.
+- Do not use a pull request to claim regulatory approval or airworthiness.
+
 ## Data and Security
 
 Do not submit sensitive or confidential data. Report suspected
