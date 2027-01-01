@@ -97,7 +97,7 @@ The repository does not require third-party runtime dependencies.
 ## Quick start
 
 ```python
-from tools.analysis.reliability_basics import (
+from aviation_engineering_toolkit.analysis.reliability_basics import (
     exponential_reliability,
     failure_rate_per_hour,
     inherent_availability,
@@ -134,7 +134,7 @@ Run the checked-in example:
 python examples/reliability_example.py
 ```
 
-The compatibility interface remains available:
+The legacy `tools.analysis.reliability_basics` interface remains available:
 
 ```python
 from tools.analysis.reliability_basics.reliability import (
@@ -156,6 +156,12 @@ aviation-engineering-toolkit/
 │   └── reliability_example.py
 ├── tests/
 │   └── test_reliability_basics.py
+├── aviation_engineering_toolkit/
+│   └── analysis/
+│       ├── aerospace/
+│       ├── maintenance/
+│       ├── reliability_basics/
+│       └── numerics.py
 ├── tools/
 │   └── analysis/
 │       └── reliability_basics/
@@ -170,6 +176,8 @@ aviation-engineering-toolkit/
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── SECURITY.md
+├── docs/
+│   └── api.md
 └── pyproject.toml
 ```
 
@@ -183,6 +191,7 @@ python -m pytest
 python -m ruff check .
 python -m compileall -q tools tests examples
 python -m build
+python -m mkdocs build --strict
 ```
 
 CI runs the same test, lint, and compilation checks across Python 3.11, 3.12,
@@ -195,10 +204,34 @@ properties, and package exports. A passing test suite verifies software
 behavior only; it does not validate an engineering model for an aircraft or
 system.
 
+On Python 3.14, CI measures branch coverage across the public and compatibility
+packages and requires at least 89 percent:
+
+```bash
+python -m pytest --cov=aviation_engineering_toolkit --cov=tools \
+  --cov-report=term-missing --cov-fail-under=89
+```
+
+Release tags trigger validation only. They build and inspect distributions,
+verify version consistency, and test wheel and source-distribution installation;
+they do not publish packages or create releases.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, test
 requirements, engineering-change expectations, and pull request guidance.
+See [docs/contributor-guide.md](docs/contributor-guide.md) for a quick-start
+contributor workflow.
+See [docs/triage.md](docs/triage.md) and
+[docs/branching.md](docs/branching.md) for issue ownership and branch guidance.
+See [docs/api.md](docs/api.md) for the public API reference.
+See [docs/api-policy.md](docs/api-policy.md) for compatibility and
+deprecation policy.
+See [SUPPORT.md](SUPPORT.md) for supported versions and environments.
+See [docs/validation.md](docs/validation.md) for the engineering validation
+register.
+The public API inventory is recorded in
+[api-inventory.json](api-inventory.json).
 
 Open issues are the preferred place to propose work or identify a contributor
 task. Good first issues are intended for small, well-scoped changes with clear

@@ -19,6 +19,22 @@ def require_finite_real(name: str, value: Real) -> float:
     return numeric_value
 
 
+def require_non_negative(name: str, value: Real) -> float:
+    """Return a finite, non-negative float."""
+    numeric_value = require_finite_real(name, value)
+    if numeric_value < 0.0:
+        raise ValueError(f"{name} must be non-negative")
+    return numeric_value
+
+
+def require_positive(name: str, value: Real) -> float:
+    """Return a finite, strictly positive float."""
+    numeric_value = require_finite_real(name, value)
+    if numeric_value <= 0.0:
+        raise ValueError(f"{name} must be greater than 0")
+    return numeric_value
+
+
 def safe_ratio(numerator: float, denominator: float) -> float:
     """Compute ``numerator / denominator`` with explicit finite validation."""
     numerator_value = require_finite_real("numerator", numerator)

@@ -9,6 +9,11 @@ from numbers import Real
 from statistics import mean
 
 try:
+    from ...deprecation import warn_deprecated
+except ImportError:
+    from tools.deprecation import warn_deprecated
+
+try:
     from .metrics import (
         failure_rate_per_hour,
         inherent_availability,
@@ -29,6 +34,11 @@ def mean_time_between_failures(operating_hours, number_of_failures):
     failures. New code should prefer :func:`mtbf_hours`, which raises
     ``ValueError`` when an MTBF cannot be computed.
     """
+    warn_deprecated(
+        "mean_time_between_failures",
+        "mtbf_hours",
+        "a future major release",
+    )
     if isinstance(operating_hours, bool) or not isinstance(operating_hours, Real):
         raise TypeError("operating_hours must be a real number")
     try:
@@ -50,11 +60,21 @@ def mean_time_between_failures(operating_hours, number_of_failures):
 
 def failure_rate(operating_hours, number_of_failures):
     """Return failures per operating hour using the legacy API."""
+    warn_deprecated(
+        "failure_rate",
+        "failure_rate_per_hour",
+        "a future major release",
+    )
     return failure_rate_per_hour(operating_hours, number_of_failures)
 
 
 def basic_availability(mtbf, mttr):
     """Return inherent availability using the legacy API."""
+    warn_deprecated(
+        "basic_availability",
+        "inherent_availability",
+        "a future major release",
+    )
     return inherent_availability(mtbf, mttr)
 
 
@@ -65,6 +85,11 @@ def summary_stats(values):
         TypeError: If an item is not a real number.
         ValueError: If ``values`` is empty or contains a non-finite number.
     """
+    warn_deprecated(
+        "summary_stats",
+        "dedicated numerical statistics helpers",
+        "a future major release",
+    )
     values = tuple(values)
     if not values:
         raise ValueError("values must not be empty")

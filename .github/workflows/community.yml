@@ -1,0 +1,36 @@
+name: Community lifecycle
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome first issue or pull request
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const kind = "issue";
+            const number = context.payload.issue?.number;
+            const author = context.payload.issue?.user;
+            if (!number || !author) return;
+
+            const query = `repo:${context.repo.owner}/${context.repo.repo} is:issue author:${author.login}`;
+            const { data } = await github.rest.search.issuesAndPullRequests({
+              q: query,
+              per_page: 2,
+            });
+            if (data.total_count > 1) return;
+
+            const body = "Thank you for opening an issue. A maintainer will triage scope, assumptions, and acceptance criteria. Please avoid confidential or proprietary aircraft data.";
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: number,
+              body,
+            });
