@@ -54,8 +54,8 @@ model of aircraft-system reliability.
 
 ## Installation
 
-The package supports Python 3.11 through 3.14. The CI matrix tests each
-supported minor version.
+The package supports Python 3.11 through 3.14. CI tests each supported minor
+version on pushes and pull requests targeting `main`.
 
 ```bash
 git clone https://github.com/InspectAfricaPro/aviation-engineering-toolkit.git
@@ -160,6 +160,11 @@ python -m pytest
 python -m ruff check .
 python -m compileall -q tools tests examples
 ```
+
+CI runs the same test, lint, and compilation checks across Python 3.11, 3.12,
+3.13, and 3.14. It also publishes a single aggregate `CI success` status so
+repository rulesets can require one stable check without listing every matrix
+job.
 
 The test suite covers valid inputs, invalid inputs, boundaries, numerical
 properties, and package exports. A passing test suite verifies software
