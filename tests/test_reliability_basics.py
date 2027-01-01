@@ -5,6 +5,11 @@ import sys
 
 import pytest
 
+from aviation_engineering_toolkit import __version__
+from aviation_engineering_toolkit.analysis import mtbf_hours as public_mtbf_hours
+from aviation_engineering_toolkit.analysis.reliability_basics import (
+    weibull_cdf as public_weibull_cdf,
+)
 from tools.analysis.reliability_basics.block_diagrams import (
     parallel_system_reliability,
     series_system_reliability,
@@ -19,6 +24,21 @@ from tools.analysis.reliability_basics.metrics import (
     weibull_pdf,
     weibull_reliability,
 )
+
+
+def test_primary_package_exports_are_importable():
+    assert __version__ == "0.1.0"
+    assert public_mtbf_hours(100.0, 2) == 50.0
+    assert public_weibull_cdf(0.0, 10.0, 2.0) == 0.0
+
+
+def test_primary_and_compatibility_exports_match():
+    from aviation_engineering_toolkit.analysis.aerospace import (
+        convert_length as public_convert_length,
+    )
+    from tools.analysis.aerospace import convert_length as legacy_convert_length
+
+    assert public_convert_length is legacy_convert_length
 
 
 def test_mtbf_and_failure_rate():

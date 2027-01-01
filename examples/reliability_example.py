@@ -1,6 +1,6 @@
-"""Example using the installed reliability basics package."""
+"""Example using the installed public package."""
 
-from tools.analysis.aerospace import (
+from aviation_engineering_toolkit.analysis.aerospace import (
     convert_length,
     convert_speed,
     isa_density_kg_per_m3,
@@ -11,13 +11,13 @@ from tools.analysis.aerospace import (
     thrust_power_w,
     true_airspeed_from_cas,
 )
-from tools.analysis.maintenance import (
+from aviation_engineering_toolkit.analysis.maintenance import (
     interval_remaining,
     interval_utilization,
     maintenance_completion_rate,
     mean_time_to_repair,
 )
-from tools.analysis.reliability_basics import (
+from aviation_engineering_toolkit.analysis.reliability_basics import (
     exponential_reliability,
     failure_rate_per_hour,
     inherent_availability,

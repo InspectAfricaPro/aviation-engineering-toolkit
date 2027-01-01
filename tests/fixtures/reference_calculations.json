@@ -1,0 +1,19 @@
+{
+  "exponential_reliability": {
+    "time_hours": 100.0,
+    "failure_rate_per_hour": 0.001,
+    "expected": 0.9048374180359595
+  },
+  "weibull_reliability": {
+    "time_hours": 500.0,
+    "scale_eta": 1000.0,
+    "shape_beta": 2.0,
+    "expected": 0.7788007830714049
+  },
+  "isa_sea_level": {
+    "altitude_m": 0.0,
+    "temperature_k": 288.15,
+    "pressure_pa": 101325.0,
+    "density_kg_per_m3": 1.225
+  }
+}
