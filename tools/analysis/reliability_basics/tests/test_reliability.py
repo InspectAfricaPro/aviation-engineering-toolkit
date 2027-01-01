@@ -2,10 +2,11 @@
 
 import pytest
 
+from tools.analysis.reliability_basics import mtbf_hours, weibull_reliability
 from tools.analysis.reliability_basics.reliability import (
-    mean_time_between_failures,
-    failure_rate,
     basic_availability,
+    failure_rate,
+    mean_time_between_failures,
     summary_stats,
 )
 
@@ -50,3 +51,22 @@ def test_summary_stats():
 def test_summary_stats_rejects_empty_values():
     with pytest.raises(ValueError):
         summary_stats([])
+
+
+def test_invalid_numeric_types_are_rejected():
+    with pytest.raises(TypeError):
+        mean_time_between_failures(1000, True)
+    with pytest.raises(TypeError):
+        summary_stats(["10", "20"])
+
+
+def test_package_exports_are_importable():
+    assert mtbf_hours(100.0, 2) == 50.0
+    assert weibull_reliability(0.0, 10.0, 2.0) == 1.0
+
+
+def test_non_finite_values_are_rejected():
+    with pytest.raises(ValueError):
+        mean_time_between_failures(float("nan"), 10)
+    with pytest.raises(ValueError):
+        summary_stats([10.0, float("inf")])
