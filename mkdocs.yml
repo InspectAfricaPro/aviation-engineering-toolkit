@@ -1,23 +1,100 @@
 site_name: Aviation Engineering Toolkit
-site_description: Reference engineering calculations for aviation research and education
-repo_url: https://github.com/salehmahamathissene/aviation-engineering-toolkit
-repo_name: salehmahamathissene/aviation-engineering-toolkit
+site_description: Inspectable reference calculations for aviation research and education
+site_url: https://inspectafricapro.github.io/aviation-engineering-toolkit/
+repo_url: https://github.com/InspectAfricaPro/aviation-engineering-toolkit
+repo_name: InspectAfricaPro/aviation-engineering-toolkit
+edit_uri: edit/main/docs/
 docs_dir: docs
 
 theme:
   name: material
-
-nav:
-  - Home: index.md
-  - API: api.md
-  - API Policy: api-policy.md
-  - Engineering Assumptions: assumptions.md
-  - Validation Register: validation.md
-  - Contributor Guide: contributor-guide.md
-  - Issue Triage: triage.md
-  - Branching and Commits: branching.md
-  - Release Checklist: release-checklist.md
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
 
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Overview:
+      - Home: index.md
+      - Project scope: project.md
+      - Engineering responsibility: responsibility.md
+      - Supported Python: python-versions.md
+  - Getting Started:
+      - Installation: installation.md
+      - Development environment: development-environment.md
+      - Quick start: quick-start.md
+      - Running examples: examples.md
+  - Engineering Modules:
+      - Reliability engineering: reliability.md
+      - Reliability block diagrams: reliability-block-diagrams.md
+      - Maintenance engineering: maintenance.md
+      - Aerospace fundamentals: aerospace.md
+      - Flight mechanics: flight-mechanics.md
+      - Propulsion reference calculations: propulsion.md
+      - Unit conversions: unit-conversions.md
+  - API Reference:
+      - Public API: api.md
+      - API policy: api-policy.md
+  - Engineering Validation:
+      - Mathematical assumptions: assumptions.md
+      - Validation register: validation.md
+      - Numerical behavior: numerical-behavior.md
+      - Known limitations: limitations.md
+      - Future validation work: future-validation.md
+  - Development:
+      - Contributor guide: contributor-guide.md
+      - Code standards: code-standards.md
+      - Testing: testing.md
+      - Issue triage: triage.md
+      - Branching and commits: branching.md
+      - Pull request process: pull-request-process.md
+      - Release checklist: release-checklist.md
+  - Project Governance:
+      - Governance: governance.md
+      - Code of conduct: code-of-conduct.md
+      - Security reporting: security.md
+      - Support policy: support.md
+      - Roadmap: roadmap.md
