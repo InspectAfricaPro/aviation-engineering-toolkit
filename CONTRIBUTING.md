@@ -1,34 +1,95 @@
 # Contributing to Aviation Engineering Toolkit
 
-Thank you for your interest in contributing. This project focuses on practical, well-documented engineering tools for aviation maintenance, reliability, and aerospace research.
+Contributions are welcome when they improve a clearly defined engineering or
+software objective.
 
 ## Before You Start
 
 1. Read the [README](README.md) and this guide.
-2. Search existing [Issues](https://github.com/InspectAfricaPro/aviation-engineering-toolkit/issues) and [Pull Requests](https://github.com/InspectAfricaPro/aviation-engineering-toolkit/pulls).
-3. Open an issue first for significant changes so we can discuss scope and approach.
+2. Search existing issues and pull requests.
+3. Open an issue before starting a significant change.
+4. State the intended use, assumptions, validation approach, and known
+   limitations of an engineering change.
 
 ## What We Welcome
 
-- Bug fixes and improvements to existing tools
-- New small, well-scoped tools or modules (especially in reliability, maintenance calculations, data analysis)
-- Tests, documentation, examples, and clearer assumptions/limitations
-- Refactoring that improves readability or maintainability
-- Translations of documentation (if accurate)
+- Bug fixes and focused improvements to existing tools.
+- Small, well-scoped tools or modules.
+- Tests, examples, documentation, and clearer assumptions or limitations.
+- Refactoring that improves readability or maintainability without changing
+  behavior unintentionally.
 
 ## What We Do Not Accept
 
-- Confidential aircraft records, customer data, personal data, credentials, or proprietary OEM documentation
-- Code that claims airworthiness approval or regulatory compliance
-- Large, unfocused changes without prior discussion
+- Confidential aircraft records, customer data, personal data, credentials,
+  or proprietary OEM documentation.
+- Code or documentation that claims airworthiness approval or regulatory
+  compliance.
+- Large, unfocused changes without prior discussion.
 
 ## Development Setup
 
-This repository currently uses Python for most tools.
+This repository supports Python 3.11 through 3.14. CI tests each supported
+minor version.
 
 ```bash
 git clone https://github.com/InspectAfricaPro/aviation-engineering-toolkit.git
 cd aviation-engineering-toolkit
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt   # when available
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+On Windows, activate the environment with:
+
+```text
+.venv\Scripts\activate
+```
+
+Run the checks before submitting:
+
+```bash
+python -m pytest
+python -m ruff check .
+python -m compileall -q tools tests examples
+```
+
+Run the example when changing reliability functionality:
+
+```bash
+python examples/reliability_example.py
+```
+
+## Engineering Changes
+
+For calculations, include:
+
+- the equation or method and parameter units;
+- assumptions and boundary conditions;
+- invalid-input behavior;
+- worked examples or references that can be checked independently;
+- tests for valid inputs, invalid inputs, boundaries, and mathematical
+  properties; and
+- a clear statement of limitations.
+
+Do not describe reference models as universal representations of aircraft
+systems or as approved maintenance data.
+
+## Pull Requests
+
+Use a focused pull request that explains:
+
+- the problem and proposed change;
+- compatibility implications;
+- engineering assumptions;
+- test coverage; and
+- documentation changes.
+
+Keep public function names stable unless a compatibility break is necessary
+and explicitly discussed.
+
+## Data and Security
+
+Do not submit sensitive or confidential data. Report suspected
+vulnerabilities through [SECURITY.md](SECURITY.md), not public issues.

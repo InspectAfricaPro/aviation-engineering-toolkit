@@ -4,31 +4,40 @@ The primary implementations are maintained in metrics.py.
 Supports both package imports and standalone module imports.
 """
 
+import math
+from numbers import Real
 from statistics import mean
 
 try:
     from .metrics import (
-        mtbf_hours,
         failure_rate_per_hour,
         inherent_availability,
+        mtbf_hours,
     )
 except ImportError:
     from metrics import (
-        mtbf_hours,
         failure_rate_per_hour,
         inherent_availability,
+        mtbf_hours,
     )
 
 
 def mean_time_between_failures(operating_hours, number_of_failures):
     """Return MTBF, or None when there are no failures."""
-    if operating_hours <= 0:
-        raise ValueError("operating_hours must be greater than 0")
-
-    if number_of_failures < 0:
-        raise ValueError("number_of_failures must be non-negative")
+    if isinstance(operating_hours, bool) or not isinstance(operating_hours, Real):
+        raise TypeError("operating_hours must be a real number")
+    try:
+        operating_hours_value = float(operating_hours)
+    except OverflowError as error:
+        raise ValueError("operating_hours must be finite") from error
+    if not math.isfinite(operating_hours_value):
+        raise ValueError("operating_hours must be finite")
+    if isinstance(number_of_failures, bool) or not isinstance(number_of_failures, int):
+        raise TypeError("number_of_failures must be an integer")
 
     if number_of_failures == 0:
+        if operating_hours <= 0:
+            raise ValueError("operating_hours must be greater than 0")
         return None
 
     return mtbf_hours(operating_hours, number_of_failures)
@@ -46,8 +55,19 @@ def basic_availability(mtbf, mttr):
 
 def summary_stats(values):
     """Return basic descriptive statistics."""
+    values = tuple(values)
     if not values:
         raise ValueError("values must not be empty")
+
+    for value in values:
+        if isinstance(value, bool) or not isinstance(value, Real):
+            raise TypeError("values must contain only real numbers")
+        try:
+            finite_value = float(value)
+        except OverflowError as error:
+            raise ValueError("values must contain only finite numbers") from error
+        if not math.isfinite(finite_value):
+            raise ValueError("values must contain only finite numbers")
 
     return {
         "count": len(values),

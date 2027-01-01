@@ -1,165 +1,197 @@
 # Aviation Engineering Toolkit
 
-**Open-source engineering tools, reference implementations, and technical resources for aviation maintenance and aerospace research.**
+Reference engineering calculations and software tools for aviation research,
+maintenance analysis, and education.
 
-Maintained by [Inspect Africa Pro](https://inspectafricapro.com), Kigali, Rwanda.
+This repository is maintained independently by Inspect Africa Pro. It is an
+open-source project, not an official publication or approved source of
+maintenance data.
 
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Project](https://img.shields.io/badge/Project-Open%20Source-brightgreen.svg)](https://github.com/InspectAfricaPro/aviation-engineering-toolkit)
-[![Maintained by](https://img.shields.io/badge/Maintained%20by-Inspect%20Africa%20Pro-1f6feb.svg)](https://github.com/InspectAfricaPro)
+## Purpose
 
----
+The toolkit provides small, inspectable implementations of engineering
+calculations intended for:
 
-## Overview
+- software developers building aviation or aerospace analysis tools;
+- engineering researchers reproducing and testing calculations;
+- students learning reliability concepts; and
+- maintenance professionals evaluating methods in a controlled reference
+  environment.
 
-Aviation Engineering Toolkit is an open-source engineering initiative focused on practical software, computational methods, and technical resources for the aviation industry.
+The current implementation covers a limited set of reliability basics:
 
-The project aims to make useful engineering tools accessible to developers, researchers, aviation engineers, maintenance professionals, and students working across aircraft maintenance, operational analysis, and aerospace engineering.
+- Mean Time Between Failures (MTBF);
+- failure rate;
+- exponential reliability under a constant-failure-rate assumption;
+- inherent availability using MTBF and MTTR; and
+- two-parameter Weibull reliability.
 
-Development prioritizes technical clarity, reproducibility, maintainability, and transparent engineering assumptions.
+These models are reference implementations with explicitly limited
+assumptions. They do not independently establish aircraft airworthiness,
+regulatory compliance, or suitability for an operational decision.
 
-## Objectives
+## Engineering assumptions
 
-- Develop practical software tools for aviation engineering and maintenance-related workflows.
-- Explore computational approaches to aircraft reliability and operational analysis.
-- Provide reference implementations that can be inspected, tested, and extended.
-- Support engineering research through reproducible examples and documented methodologies.
-- Encourage collaboration between software developers, researchers, and aviation professionals.
+The reliability calculations use the following definitions:
 
-## Areas of Development
-
-The toolkit is intended to cover the following areas as individual projects and implementations are developed.
-
-| Area | Scope |
+| Function | Definition |
 |---|---|
-| Aircraft maintenance engineering | Maintenance-related calculations, data processing, and engineering utilities |
-| Reliability engineering | Reliability analysis, failure modelling, and statistical methods |
-| Aviation operations | Operational data analysis and decision-support research |
-| Aerospace research | Computational methods and numerical engineering |
-| Engineering software | Reusable libraries, APIs, and reference implementations |
-| Technical documentation | Methodologies, assumptions, examples, and engineering references |
+| `mtbf_hours(operating_hours, failures)` | `operating_hours / failures` |
+| `failure_rate_per_hour(operating_hours, failures)` | `failures / operating_hours` |
+| `exponential_reliability(time_hours, failure_rate)` | `exp(-failure_rate * time_hours)` |
+| `inherent_availability(mtbf_hours, mttr_hours)` | `MTBF / (MTBF + MTTR)` |
+| `weibull_reliability(time_hours, scale_eta, shape_beta)` | `exp(-(time / eta)^beta)` |
 
-## Repository Structure
+All time values passed to a calculation must use the same unit. The examples
+use operating hours. The formulas do not account for censored observations,
+repair dependencies, maintenance-induced failures, mission profiles,
+environmental effects, or system interactions.
 
-The repository will evolve as tools are introduced.
+The exponential model assumes a constant failure rate. The Weibull model
+assumes a two-parameter Weibull distribution with a positive scale and shape.
+No calculation in this repository should be represented as a universal
+model of aircraft-system reliability.
+
+## Installation
+
+The package supports Python 3.11 through 3.14. The CI matrix tests each
+supported minor version.
+
+```bash
+git clone https://github.com/InspectAfricaPro/aviation-engineering-toolkit.git
+cd aviation-engineering-toolkit
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e .
+```
+
+On Windows, activate the environment with:
+
+```text
+.venv\Scripts\activate
+```
+
+Install development tools separately when running tests or lint checks:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+The repository does not require third-party runtime dependencies.
+
+## Quick start
+
+```python
+from tools.analysis.reliability_basics import (
+    exponential_reliability,
+    failure_rate_per_hour,
+    inherent_availability,
+    mtbf_hours,
+)
+
+operating_hours = 18500.0
+failures = 7
+mttr_hours = 28.0
+
+mtbf = mtbf_hours(operating_hours, failures)
+failure_rate = failure_rate_per_hour(operating_hours, failures)
+availability = inherent_availability(mtbf, mttr_hours)
+reliability = exponential_reliability(100.0, failure_rate)
+
+print(f"MTBF: {mtbf:.1f} hours")
+print(f"Failure rate: {failure_rate:.6f} failures/hour")
+print(f"Inherent availability: {availability:.4f}")
+print(f"100-hour exponential reliability: {reliability:.6f}")
+```
+
+Run the checked-in example:
+
+```bash
+python examples/reliability_example.py
+```
+
+The compatibility interface remains available:
+
+```python
+from tools.analysis.reliability_basics.reliability import (
+    basic_availability,
+    failure_rate,
+    mean_time_between_failures,
+)
+```
+
+`mean_time_between_failures` retains its legacy behavior of returning `None`
+when the failure count is zero. `mtbf_hours` raises `ValueError` for the same
+case because a finite MTBF cannot be computed from zero observed failures.
+
+## Project structure
 
 ```text
 aviation-engineering-toolkit/
-├── docs/
-│   ├── architecture/
-│   ├── engineering/
-│   └── references/
-├── tools/
-│   ├── maintenance/
-│   ├── operations/
-│   └── analysis/
 ├── examples/
+│   └── reliability_example.py
 ├── tests/
+│   └── test_reliability_basics.py
+├── tools/
+│   └── analysis/
+│       └── reliability_basics/
+│           ├── __init__.py
+│           ├── metrics.py
+│           ├── reliability.py
+│           └── tests/
 ├── .github/
-│   └── workflows/
-├── .gitignore
+│   ├── ISSUE_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/ci.yml
+├── CONTRIBUTING.md
 ├── LICENSE
-└── README.md
+├── SECURITY.md
+└── pyproject.toml
 ```
 
-Directories and components will be introduced when corresponding implementations are ready.
+## Testing and quality checks
 
-## Engineering Principles
+Install development dependencies, then run:
 
-Every contribution should follow these principles:
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+python -m ruff check .
+python -m compileall -q tools tests examples
+```
 
-**Technical accuracy**
-
-Calculations, algorithms, and engineering methods should have documented assumptions and appropriate references.
-
-**Reproducibility**
-
-Where practical, examples should include sample inputs, expected outputs, and instructions for reproducing results.
-
-**Testing**
-
-Software implementations should include automated tests appropriate to their functionality and risk.
-
-**Maintainability**
-
-Code should be readable, modular, documented, and designed for responsible future development.
-
-**Transparency**
-
-Known limitations, uncertainties, and intended use cases should be clearly stated.
-
-## Getting Started
-
-This repository is under active development. Individual tools may use different programming languages and dependencies.
-
-Refer to the documentation within each tool's directory for its specific installation, configuration, and execution instructions.
-
-No single environment or dependency set is required for the entire repository at this stage.
-
-## Quality and Verification
-
-Engineering implementations should provide, where applicable:
-
-- Unit and integration tests.
-- Input validation and error handling.
-- Documented mathematical or engineering assumptions.
-- Reproducible examples.
-- Clear limitations and validation methodology.
-
-A passing software test suite does not, by itself, establish aircraft airworthiness or regulatory compliance.
-
-## Regulatory and Technical Disclaimer
-
-This repository is an independent open-source engineering initiative.
-
-It is not an official publication of EASA, ICAO, FAA, or any other aviation authority.
-
-References to regulatory frameworks or aviation standards are provided for explanatory and educational purposes only. Official publications and applicable approved documentation remain the authoritative sources.
-
-Nothing in this repository constitutes an approved maintenance procedure, engineering instruction, airworthiness determination, or authorization to perform aircraft maintenance.
-
-Users must independently verify the suitability of any implementation before applying it in an operational environment.
+The test suite covers valid inputs, invalid inputs, boundaries, numerical
+properties, and package exports. A passing test suite verifies software
+behavior only; it does not validate an engineering model for an aircraft or
+system.
 
 ## Contributing
 
-Contributions from software developers, aviation engineers, researchers, and students are welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, test
+requirements, engineering-change expectations, and pull request guidance.
 
-Before submitting a contribution:
-
-1. Read [CONTRIBUTING.md](https://github.com/InspectAfricaPro/.github/blob/main/CONTRIBUTING.md).
-2. Check existing issues and pull requests.
-3. Explain the technical purpose of your proposed change.
-4. Include appropriate tests and documentation.
-5. Identify assumptions and limitations.
-
-Please do not submit confidential aircraft records, customer information, personal data, credentials, or proprietary technical documentation.
+Contributions must not include confidential aircraft records, customer data,
+personal data, credentials, or proprietary technical documentation.
 
 ## Security
 
-If you discover a security vulnerability, please report it privately using the process described in our [Security Policy](https://github.com/InspectAfricaPro/.github/blob/main/SECURITY.md).
+Report vulnerabilities privately using the process in
+[SECURITY.md](SECURITY.md). Do not publish sensitive vulnerability details in
+public issues.
 
-Do not publish sensitive vulnerability details in public issues.
+## Regulatory and operational limitations
+
+This project is independent and is not affiliated with or approved by EASA,
+FAA, ICAO, or another aviation authority. It does not contain approved
+maintenance data, approved maintenance procedures, regulatory requirements,
+or authority-approved engineering instructions.
+
+Users are responsible for determining whether a reference implementation is
+appropriate for their intended use. Operational application requires
+independent engineering review, validation against applicable approved data,
+and compliance with applicable organizational and regulatory processes.
 
 ## License
 
-This project is licensed under the Apache License 2.0.
-
-See the [LICENSE](LICENSE) file for the complete license terms.
-
-Contributions must be original or submitted with the necessary rights and permissions. Third-party dependencies and materials may be subject to separate licenses.
-
-## Maintained By
-
-**Inspect Africa Pro**
-
-Aviation engineering, maintenance technology, operational research, and software development.
-
-Website: https://inspectafricapro.com
-
-GitHub: https://github.com/InspectAfricaPro
-
-Contact: hello@inspectafricapro.com
-
----
-
-*Built in Kigali, Rwanda. Developed with an emphasis on engineering quality, practical research, and open collaboration.*
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
