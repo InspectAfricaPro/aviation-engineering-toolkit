@@ -5,11 +5,18 @@ import sys
 
 import pytest
 
+from tools.analysis.reliability_basics.block_diagrams import (
+    parallel_system_reliability,
+    series_system_reliability,
+)
 from tools.analysis.reliability_basics.metrics import (
     exponential_reliability,
     failure_rate_per_hour,
     inherent_availability,
     mtbf_hours,
+    weibull_cdf,
+    weibull_hazard,
+    weibull_pdf,
     weibull_reliability,
 )
 
@@ -39,6 +46,64 @@ def test_weibull_reliability():
     assert math.isclose(weibull_reliability(500.0, 1000.0, 2.0), math.exp(-0.25))
 
 
+def test_series_system_reliability():
+    assert series_system_reliability([0.9, 0.8, 0.95]) == pytest.approx(0.684)
+
+
+def test_parallel_system_reliability():
+    assert parallel_system_reliability([0.9, 0.8, 0.95]) == pytest.approx(
+        1.0 - 0.1 * 0.2 * 0.05
+    )
+
+
+def test_single_component_block_diagrams():
+    assert series_system_reliability([0.73]) == 0.73
+    assert parallel_system_reliability([0.73]) == 0.73
+
+
+def test_block_diagrams_reject_invalid_probabilities():
+    with pytest.raises(ValueError, match="must not be empty"):
+        series_system_reliability([])
+    with pytest.raises(ValueError, match="between 0 and 1"):
+        parallel_system_reliability([0.5, 1.01])
+    with pytest.raises(ValueError, match="must be finite"):
+        series_system_reliability([float("nan")])
+    with pytest.raises(TypeError):
+        parallel_system_reliability([True])
+
+
+def test_weibull_cdf_is_complementary_to_reliability():
+    time_hours = 500.0
+    scale_eta = 1000.0
+    shape_beta = 2.0
+
+    reliability = weibull_reliability(time_hours, scale_eta, shape_beta)
+    cdf = weibull_cdf(time_hours, scale_eta, shape_beta)
+
+    assert math.isclose(reliability + cdf, 1.0)
+
+
+def test_weibull_pdf_and_hazard_satisfy_reliability_identity():
+    time_hours = 500.0
+    scale_eta = 1000.0
+    shape_beta = 2.0
+
+    pdf = weibull_pdf(time_hours, scale_eta, shape_beta)
+    hazard = weibull_hazard(time_hours, scale_eta, shape_beta)
+    reliability = weibull_reliability(time_hours, scale_eta, shape_beta)
+
+    assert math.isclose(pdf, hazard * reliability)
+
+
+def test_weibull_distribution_boundaries():
+    assert weibull_cdf(0.0, 100.0, 2.0) == 0.0
+    assert weibull_pdf(0.0, 100.0, 1.0) == 0.01
+    assert weibull_hazard(0.0, 100.0, 1.0) == 0.01
+    assert weibull_pdf(0.0, 100.0, 2.0) == 0.0
+    assert weibull_hazard(0.0, 100.0, 2.0) == 0.0
+    assert weibull_pdf(float.fromhex("0x1.0p1023"), 1.0, 2.0) == 0.0
+
+
 def test_invalid_inputs():
     with pytest.raises(ValueError):
         mtbf_hours(0.0, 1)
@@ -60,6 +125,12 @@ def test_reliability_functions_reject_non_finite_values(value):
         inherent_availability(100.0, value)
     with pytest.raises(ValueError):
         weibull_reliability(10.0, value, 1.5)
+    with pytest.raises(ValueError):
+        weibull_cdf(10.0, value, 1.5)
+    with pytest.raises(ValueError):
+        weibull_pdf(10.0, value, 1.5)
+    with pytest.raises(ValueError):
+        weibull_hazard(10.0, value, 1.5)
 
 
 def test_invalid_types_are_rejected():

@@ -23,7 +23,12 @@ except ImportError:
 
 
 def mean_time_between_failures(operating_hours, number_of_failures):
-    """Return MTBF, or None when there are no failures."""
+    """Return legacy MTBF behavior, including ``None`` for zero failures.
+
+    This compatibility wrapper preserves the historical return value for zero
+    failures. New code should prefer :func:`mtbf_hours`, which raises
+    ``ValueError`` when an MTBF cannot be computed.
+    """
     if isinstance(operating_hours, bool) or not isinstance(operating_hours, Real):
         raise TypeError("operating_hours must be a real number")
     try:
@@ -44,17 +49,22 @@ def mean_time_between_failures(operating_hours, number_of_failures):
 
 
 def failure_rate(operating_hours, number_of_failures):
-    """Return failures per operating hour."""
+    """Return failures per operating hour using the legacy API."""
     return failure_rate_per_hour(operating_hours, number_of_failures)
 
 
 def basic_availability(mtbf, mttr):
-    """Return inherent availability."""
+    """Return inherent availability using the legacy API."""
     return inherent_availability(mtbf, mttr)
 
 
 def summary_stats(values):
-    """Return basic descriptive statistics."""
+    """Return count, mean, minimum, and maximum for real numeric values.
+
+    Raises:
+        TypeError: If an item is not a real number.
+        ValueError: If ``values`` is empty or contains a non-finite number.
+    """
     values = tuple(values)
     if not values:
         raise ValueError("values must not be empty")

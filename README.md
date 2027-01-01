@@ -24,7 +24,21 @@ The current implementation covers a limited set of reliability basics:
 - failure rate;
 - exponential reliability under a constant-failure-rate assumption;
 - inherent availability using MTBF and MTTR; and
-- two-parameter Weibull reliability.
+- two-parameter Weibull reliability, CDF, probability density, and hazard
+  functions.
+- independent-component series and parallel reliability block diagrams.
+- maintenance utilization and interval tracking reference calculations.
+- maintenance performance indicators for MTTR, completion rate, and utilization
+  ratio.
+- common aerospace unit conversions for length, speed, pressure, time, and
+  temperature.
+- tropospheric standard-atmosphere temperature, pressure, density, and
+  dynamic pressure reference calculations.
+- ideal-gas speed of sound, Mach number, and incompressible CAS/TAS reference
+  calculations.
+- reference wing loading, power-to-weight, lift, and drag calculations.
+- steady-state point-mass flight-mechanics reference calculations.
+- idealized propulsion thrust, power, and efficiency reference calculations.
 
 These models are reference implementations with explicitly limited
 assumptions. They do not independently establish aircraft airworthiness,
@@ -88,6 +102,9 @@ from tools.analysis.reliability_basics import (
     failure_rate_per_hour,
     inherent_availability,
     mtbf_hours,
+    weibull_cdf,
+    weibull_hazard,
+    weibull_pdf,
 )
 
 operating_hours = 18500.0
@@ -98,11 +115,17 @@ mtbf = mtbf_hours(operating_hours, failures)
 failure_rate = failure_rate_per_hour(operating_hours, failures)
 availability = inherent_availability(mtbf, mttr_hours)
 reliability = exponential_reliability(100.0, failure_rate)
+weibull_probability = weibull_cdf(100.0, 1000.0, 2.0)
+weibull_density = weibull_pdf(100.0, 1000.0, 2.0)
+weibull_hazard_rate = weibull_hazard(100.0, 1000.0, 2.0)
 
 print(f"MTBF: {mtbf:.1f} hours")
 print(f"Failure rate: {failure_rate:.6f} failures/hour")
 print(f"Inherent availability: {availability:.4f}")
 print(f"100-hour exponential reliability: {reliability:.6f}")
+print(f"100-hour Weibull CDF: {weibull_probability:.6f}")
+print(f"100-hour Weibull PDF: {weibull_density:.6f}")
+print(f"100-hour Weibull hazard: {weibull_hazard_rate:.6f}")
 ```
 
 Run the checked-in example:
@@ -159,6 +182,7 @@ python -m pip install -e ".[dev]"
 python -m pytest
 python -m ruff check .
 python -m compileall -q tools tests examples
+python -m build
 ```
 
 CI runs the same test, lint, and compilation checks across Python 3.11, 3.12,

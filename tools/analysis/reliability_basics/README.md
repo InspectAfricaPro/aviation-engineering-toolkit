@@ -10,6 +10,11 @@ and research use.
 - `exponential_reliability(time_hours, failure_rate)`
 - `inherent_availability(mtbf_hours, mttr_hours)`
 - `weibull_reliability(time_hours, scale_eta, shape_beta)`
+- `weibull_cdf(time_hours, scale_eta, shape_beta)`
+- `weibull_pdf(time_hours, scale_eta, shape_beta)`
+- `weibull_hazard(time_hours, scale_eta, shape_beta)`
+- `series_system_reliability(component_reliabilities)`
+- `parallel_system_reliability(component_reliabilities)`
 
 The compatibility API in `reliability.py` retains:
 
@@ -21,6 +26,16 @@ The compatibility API in `reliability.py` retains:
 All time parameters must use the same unit. The formulas assume the model
 conditions documented in the package docstrings and in the repository
 [README](../../../README.md).
+
+The Weibull CDF, PDF, and hazard functions use the standard two-parameter
+Weibull model. The CDF is `1 - R(t)`, the PDF is `f(t) = h(t) * R(t)`, and
+the hazard is `(beta / eta) * (t / eta)^(beta - 1)`. These functions remain
+reference calculations and do not establish an aircraft-system model.
+
+Series and parallel block-diagram calculations assume independent components
+and equal-time reliability values. Series reliability is the product of
+component reliabilities. Parallel reliability is one minus the product of
+component failure probabilities.
 
 ```python
 from tools.analysis.reliability_basics import (

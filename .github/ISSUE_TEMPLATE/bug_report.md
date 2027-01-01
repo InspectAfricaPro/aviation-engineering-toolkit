@@ -5,19 +5,42 @@ title: "[Bug] "
 labels: bug
 ---
 
-**Description**
-Describe the incorrect behavior.
+## Description
 
-**Reproduction**
-Provide minimal commands or code needed to reproduce the problem.
+Describe the problem and its impact.
 
-**Expected behavior**
-Describe the expected result.
+## Steps to reproduce
 
-**Environment**
+Provide the smallest set of steps, commands, or inputs needed to reproduce the issue.
+
+1.
+2.
+3.
+
+## Expected result
+
+Describe the technically correct or intended behavior.
+
+## Actual result
+
+Describe what happened instead. Include relevant error messages or logs.
+
+## Input data
+
+Include representative input values and their units. Remove confidential or sensitive information.
+
+## Engineering assumptions
+
+Describe relevant assumptions, equations, boundary conditions, operating conditions, or model limitations.
+
+## Environment
+
+- Toolkit version / Git commit:
 - Python version:
 - Operating system:
 - Installation method:
+- Relevant dependencies:
 
-**Engineering assumptions**
-Describe relevant units, input ranges, or model assumptions.
+## Additional context
+
+Add screenshots, references, sample files, or other information that could help reproduce the issue.

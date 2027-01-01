@@ -1,16 +1,33 @@
 ---
 name: Good First Issue
-about: Small, well-scoped task suitable for new contributors
+about: A small, well-scoped task suitable for new contributors
 title: "[Good First Issue] "
 labels: good first issue, help wanted
 ---
 
-**Task**
-Clear description of what needs to be done.
+## Objective
 
-**Acceptance criteria**
-- [ ] ...
-- [ ] ...
+Describe the specific task and why it is useful to the project.
 
-**Hints / Starting points**
-Files or sections to look at.
+## Scope
+
+Explain what should be changed and what is outside the scope of this issue.
+
+## Acceptance criteria
+
+- [ ] Implementation meets the stated requirements.
+- [ ] Relevant tests are added or updated.
+- [ ] Existing tests pass.
+- [ ] Documentation is updated where necessary.
+
+## Suggested starting points
+
+Identify relevant files, modules, documentation, or existing examples.
+
+## Technical guidance
+
+Provide useful implementation notes, engineering references, or constraints.
+
+## Contribution expectations
+
+Follow the repository's CONTRIBUTING.md guidelines and submit changes through a pull request.
