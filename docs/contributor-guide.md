@@ -8,7 +8,7 @@ substantial work so scope and ownership can be confirmed.
 ## Set up
 
 ```bash
-git clone https://github.com/salehmahamathissene/aviation-engineering-toolkit.git
+git clone https://github.com/InspectAfricaPro/aviation-engineering-toolkit.git
 cd aviation-engineering-toolkit
 python -m venv .venv
 source .venv/bin/activate

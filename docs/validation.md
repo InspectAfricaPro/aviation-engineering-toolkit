@@ -24,3 +24,9 @@
 
 Reference fixtures and formulas are version-controlled. Changes to fixture
 values require independent calculation review and documentation of the change.
+
+## Future work
+
+See [Future validation work](future-validation.md) for planned validation
+expansion. Proposed changes must distinguish software testing from engineering
+model validation.

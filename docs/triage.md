@@ -24,7 +24,7 @@ An issue is ready for contribution when it includes:
 ## Response expectations
 
 Maintainer responses are handled on a best-effort basis. High-impact security
-reports follow the repository [security policy](https://github.com/salehmahamathissene/aviation-engineering-toolkit/security/policy); engineering defects and feature
+reports follow the repository [security policy](https://github.com/InspectAfricaPro/aviation-engineering-toolkit/security/policy); engineering defects and feature
 requests use the normal issue workflow.
 
 ## Ownership
@@ -48,5 +48,5 @@ an item from inactive-review automation. Workflow changes require maintainer
 review and passing policy tests.
 
 Maintainers should use the repository
-[maintainer triage checklist](https://github.com/salehmahamathissene/aviation-engineering-toolkit/blob/main/.github/MAINTAINER_TRIAGE.md)
+[maintainer triage checklist](https://github.com/InspectAfricaPro/aviation-engineering-toolkit/blob/main/.github/MAINTAINER_TRIAGE.md)
 before enabling or changing community automation.
