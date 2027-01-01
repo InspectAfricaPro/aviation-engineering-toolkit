@@ -53,10 +53,12 @@ Run the checks before submitting:
 python -m pytest
 python -m ruff check .
 python -m compileall -q tools tests examples
+python -m build
 ```
 
 Pull requests targeting `main` run the full Python 3.11–3.14 matrix, Ruff,
-and bytecode compilation. The pull request must have a successful `CI success`
+bytecode compilation, example execution, package builds, and an installed-wheel
+smoke test on Python 3.14. The pull request must have a successful `CI success`
 status check before merge. Keep changes focused and resolve CI failures rather
 than removing or weakening checks.
 
