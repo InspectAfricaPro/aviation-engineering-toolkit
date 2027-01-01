@@ -4,11 +4,18 @@ The functions in this package implement simplified reliability models. They
 are not approved maintenance data or aircraft airworthiness evidence.
 """
 
+from .block_diagrams import (
+    parallel_system_reliability,
+    series_system_reliability,
+)
 from .metrics import (
     exponential_reliability,
     failure_rate_per_hour,
     inherent_availability,
     mtbf_hours,
+    weibull_cdf,
+    weibull_hazard,
+    weibull_pdf,
     weibull_reliability,
 )
 from .reliability import (
@@ -26,6 +33,11 @@ __all__ = [
     "inherent_availability",
     "mean_time_between_failures",
     "mtbf_hours",
+    "parallel_system_reliability",
+    "series_system_reliability",
     "summary_stats",
+    "weibull_cdf",
+    "weibull_hazard",
+    "weibull_pdf",
     "weibull_reliability",
 ]
