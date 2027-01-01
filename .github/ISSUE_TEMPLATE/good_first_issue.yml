@@ -1,0 +1,37 @@
+name: Good First Issue
+description: A small, well-scoped task suitable for a new contributor
+title: "[Good First Issue] "
+labels:
+  - good first issue
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Describe the task and why it is useful.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Explain what is included and excluded.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Use checklist items for testable outcomes.
+    validations:
+      required: true
+  - type: textarea
+    id: starting_points
+    attributes:
+      label: Suggested starting points
+      description: Identify relevant files, modules, or documentation.
+  - type: textarea
+    id: ownership
+    attributes:
+      label: Contribution ownership
+      description: Comment before starting substantial work; scope and ownership require maintainer confirmation.

@@ -6,12 +6,16 @@ from tools.analysis.numerics import (
     approximately_equal,
     linear_interpolate,
     require_finite_real,
+    require_non_negative,
+    require_positive,
     safe_ratio,
 )
 
 
 def test_require_finite_real():
     assert require_finite_real("value", 3) == 3.0
+    assert require_non_negative("value", 0) == 0.0
+    assert require_positive("value", 1) == 1.0
 
 
 def test_safe_ratio():
@@ -38,6 +42,13 @@ def test_linear_interpolate():
 def test_numerical_helpers_reject_invalid_values(function, arguments):
     with pytest.raises(ValueError):
         function(*arguments)
+
+
+def test_range_helpers_reject_invalid_values():
+    with pytest.raises(ValueError, match="non-negative"):
+        require_non_negative("value", -1)
+    with pytest.raises(ValueError, match="greater than 0"):
+        require_positive("value", 0)
 
 
 def test_numerical_helpers_reject_invalid_types():
