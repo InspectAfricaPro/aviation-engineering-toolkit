@@ -9,27 +9,39 @@ description = "Reference engineering calculations and tools for aviation researc
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "Inspect Africa Pro" },
 ]
+keywords = ["aviation", "aerospace", "engineering", "reliability"]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
 ]
 dependencies = []
 
 [project.optional-dependencies]
 dev = [
+    "build>=1,<2",
     "pytest>=8,<10",
     "ruff>=0.8,<1",
 ]
 
 [tool.setuptools.packages.find]
 include = ["tools*"]
+
+[tool.setuptools.package-data]
+"tools" = ["py.typed"]
+"tools.analysis" = ["py.typed"]
+"tools.analysis.aerospace" = ["py.typed"]
+"tools.analysis.maintenance" = ["py.typed"]
+"tools.analysis.reliability_basics" = ["py.typed"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"
