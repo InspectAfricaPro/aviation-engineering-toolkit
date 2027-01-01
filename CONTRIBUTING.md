@@ -27,6 +27,14 @@ software objective.
   compliance.
 - Large, unfocused changes without prior discussion.
 
+See [docs/contributor-guide.md](docs/contributor-guide.md) for the quick-start
+workflow and [GOVERNANCE.md](GOVERNANCE.md) for maintainer and decision-making
+expectations.
+See [docs/triage.md](docs/triage.md) for issue readiness and ownership guidance,
+and [docs/branching.md](docs/branching.md) for branch and commit expectations.
+Maintainer workflow activation is governed by
+[.github/MAINTAINER_TRIAGE.md](.github/MAINTAINER_TRIAGE.md).
+
 ## Development Setup
 
 This repository supports Python 3.11 through 3.14. CI tests each supported
@@ -56,11 +64,36 @@ python -m compileall -q tools tests examples
 python -m build
 ```
 
+Build and validate the documentation:
+
+```bash
+python -m mkdocs build --strict
+```
+
+On Python 3.14, run the coverage gate used by CI:
+
+```bash
+python -m pytest --cov=aviation_engineering_toolkit --cov=tools \
+  --cov-report=term-missing --cov-fail-under=89
+```
+
 Pull requests targeting `main` run the full Python 3.11–3.14 matrix, Ruff,
 bytecode compilation, example execution, package builds, and an installed-wheel
 smoke test on Python 3.14. The pull request must have a successful `CI success`
 status check before merge. Keep changes focused and resolve CI failures rather
 than removing or weakening checks.
+
+## Release Validation
+
+Tagging `v<version>` triggers read-only release validation. The workflow builds
+both distributions, checks metadata, verifies package version consistency,
+and tests wheel and source-distribution installation.
+
+Publishing to PyPI or creating a GitHub release requires explicit maintainer
+approval and is not performed by the validation workflow.
+
+Use [docs/release-checklist.md](docs/release-checklist.md) for proposed release
+candidates.
 
 Run the example when changing reliability functionality:
 
@@ -95,6 +128,9 @@ Use a focused pull request that explains:
 
 Keep public function names stable unless a compatibility break is necessary
 and explicitly discussed.
+
+Document public API changes in [CHANGELOG.md](CHANGELOG.md) and follow
+[docs/api-policy.md](docs/api-policy.md).
 
 ## Choosing Work
 

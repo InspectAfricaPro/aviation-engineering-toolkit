@@ -1,0 +1,27 @@
+name: Inactive issue and pull-request review
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark inactive items for maintainer review
+        uses: actions/stale@1e223db275d687790206a7acac4d1a11bd6fe629
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          days-before-stale: 60
+          days-before-close: -1
+          stale-issue-label: stale
+          stale-pr-label: stale
+          stale-issue-message: "This item has had no recent activity. It remains open for maintainer review; please update scope, ownership, or blocking information."
+          stale-pr-message: "This pull request has had no recent activity. It remains open for maintainer review; please update status or request re-review."
+          exempt-issue-labels: "security,blocked,needs maintainer"
+          exempt-pr-labels: "security,blocked,needs maintainer"

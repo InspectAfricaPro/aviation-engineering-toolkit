@@ -2,6 +2,13 @@
 
 Describe the problem and the focused change.
 
+## Contribution readiness
+
+- [ ] Scope is focused and linked to an issue or documented need.
+- [ ] Public API and compatibility impact are described.
+- [ ] Tests and documentation were updated.
+- [ ] No confidential or proprietary data is included.
+
 ## Engineering basis
 
 - Assumptions and units:

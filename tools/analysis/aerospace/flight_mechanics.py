@@ -7,21 +7,10 @@ for education and research, not operational maneuver planning or flight guidance
 from __future__ import annotations
 
 import math
-from numbers import Real
+
+from ..numerics import require_finite_real, require_non_negative
 
 GRAVITY_M_PER_S2 = 9.80665
-
-
-def _require_finite_real(name: str, value: Real) -> float:
-    if isinstance(value, bool) or not isinstance(value, Real):
-        raise TypeError(f"{name} must be a real number")
-    try:
-        numeric_value = float(value)
-    except OverflowError as error:
-        raise ValueError(f"{name} must be finite") from error
-    if not math.isfinite(numeric_value):
-        raise ValueError(f"{name} must be finite")
-    return numeric_value
 
 
 def level_flight_lift_required(weight_n: float) -> float:
@@ -29,10 +18,7 @@ def level_flight_lift_required(weight_n: float) -> float:
 
     Uses ``L = W``. Weight is supplied in newtons.
     """
-    weight = _require_finite_real("weight_n", weight_n)
-    if weight < 0.0:
-        raise ValueError("weight_n must be non-negative")
-    return weight
+    return require_non_negative("weight_n", weight_n)
 
 
 def load_factor_from_bank_angle(bank_angle_deg: float) -> float:
@@ -40,7 +26,7 @@ def load_factor_from_bank_angle(bank_angle_deg: float) -> float:
 
     Uses ``n = 1 / cos(phi)`` for a bank angle ``phi`` in degrees.
     """
-    bank_angle = _require_finite_real("bank_angle_deg", bank_angle_deg)
+    bank_angle = require_finite_real("bank_angle_deg", bank_angle_deg)
     if not -90.0 < bank_angle < 90.0:
         raise ValueError("bank_angle_deg must be between -90 and 90 degrees")
 
@@ -52,12 +38,10 @@ def turn_radius_m(true_airspeed_m_per_s: float, bank_angle_deg: float) -> float:
 
     Uses ``R = V^2 / (g * tan(phi))`` for positive speed and bank magnitude.
     """
-    true_airspeed = _require_finite_real(
+    true_airspeed = require_non_negative(
         "true_airspeed_m_per_s", true_airspeed_m_per_s
     )
-    bank_angle = _require_finite_real("bank_angle_deg", bank_angle_deg)
-    if true_airspeed < 0.0:
-        raise ValueError("true_airspeed_m_per_s must be non-negative")
+    bank_angle = require_finite_real("bank_angle_deg", bank_angle_deg)
     if not 0.0 < abs(bank_angle) < 90.0:
         raise ValueError("bank_angle_deg magnitude must be between 0 and 90")
 
@@ -74,10 +58,10 @@ def turn_rate_rad_per_s(
 
     Uses ``omega = g * tan(phi) / V``.
     """
-    true_airspeed = _require_finite_real(
+    true_airspeed = require_finite_real(
         "true_airspeed_m_per_s", true_airspeed_m_per_s
     )
-    bank_angle = _require_finite_real("bank_angle_deg", bank_angle_deg)
+    bank_angle = require_finite_real("bank_angle_deg", bank_angle_deg)
     if true_airspeed <= 0.0:
         raise ValueError("true_airspeed_m_per_s must be greater than 0")
     if not 0.0 < abs(bank_angle) < 90.0:

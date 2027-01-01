@@ -6,20 +6,7 @@ measurement systems or operational procedures.
 
 from __future__ import annotations
 
-import math
-from numbers import Real
-
-
-def _require_finite_real(name: str, value: Real) -> float:
-    if isinstance(value, bool) or not isinstance(value, Real):
-        raise TypeError(f"{name} must be a real number")
-    try:
-        numeric_value = float(value)
-    except OverflowError as error:
-        raise ValueError(f"{name} must be finite") from error
-    if not math.isfinite(numeric_value):
-        raise ValueError(f"{name} must be finite")
-    return numeric_value
+from ..numerics import require_finite_real
 
 
 def _convert_linear(
@@ -29,7 +16,7 @@ def _convert_linear(
     factors: dict[str, float],
     quantity: str,
 ) -> float:
-    numeric_value = _require_finite_real("value", value)
+    numeric_value = require_finite_real("value", value)
     if from_unit not in factors:
         raise ValueError(f"unsupported {quantity} source unit: {from_unit}")
     if to_unit not in factors:
@@ -81,7 +68,7 @@ def convert_time(value: float, from_unit: str, to_unit: str) -> float:
 
 def convert_temperature(value: float, from_unit: str, to_unit: str) -> float:
     """Convert temperature between Kelvin, Celsius, and Fahrenheit."""
-    numeric_value = _require_finite_real("value", value)
+    numeric_value = require_finite_real("value", value)
 
     temperatures = {"K", "C", "F"}
     if from_unit not in temperatures:
